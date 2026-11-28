@@ -111,8 +111,10 @@ func (c *Config) GetFilterByLabel(label string) Filter {
 
 func (c *Config) Validate() error {
 	if !utils.IsValidURL(c.Host) {
-		fmt.Errorf("the transmission host value in the configuration file is not a valid URL")
+		return fmt.Errorf("the transmission host value in the configuration file is not a valid URL")
 	}
+
+	return nil
 }
 
 func IsFilterEmpty(f Filter) bool {
